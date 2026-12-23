@@ -119,9 +119,8 @@ def seed(db: Session) -> None:
         )
         listing = Listing(
             host=hosts[host_i], category=categories[category], title=title,
-            description=f"{highlight}\n\n{data.PROPERTY_BLURBS[ptype]}\n\nGuests have access to the whole "
-                        f"space unless mentioned otherwise. We're always a message away if you need "
-                        f"recommendations around {city}.",
+            description=f"{highlight}\n\n{data.PROPERTY_BLURBS[ptype]}\n\nYou'll have the entire property "
+                        f"to yourself throughout your stay, and our local guide notes cover the best spots around {city}.",
             property_type=ptype, city=city, state=state, latitude=lat, longitude=lng,
             price_per_night=price, cleaning_fee=cleaning, max_guests=max_guests,
             bedrooms=bedrooms, beds=beds, bathrooms=baths,

@@ -117,7 +117,7 @@ describe("PhotoGrid, DateRangeCalendar, BookingCard, and Checkout", () => {
 
     render(
       <DateRangeCalendar
-        months={1}
+        months={2}
         checkIn={checkIn}
         checkOut={null}
         onChange={onChange}
@@ -126,11 +126,11 @@ describe("PhotoGrid, DateRangeCalendar, BookingCard, and Checkout", () => {
     );
 
     // Date after blockedStart (blockedEnd) cannot be selected as checkout across the blocked night
-    const blockedAfter = screen.getByRole("button", { name: new RegExp(format(blockedEnd, "d MMMM yyyy")) });
+    const blockedAfter = screen.getByRole("button", { name: new RegExp(`\\b${format(blockedEnd, "d MMMM yyyy")}`) });
     expect(blockedAfter).toBeDisabled();
 
     // Selecting blockedStart itself as checkout IS allowed (back-to-back checkout/checkin)
-    const boundaryBtn = screen.getByRole("button", { name: new RegExp(format(blockedStart, "d MMMM yyyy")) });
+    const boundaryBtn = screen.getByRole("button", { name: new RegExp(`\\b${format(blockedStart, "d MMMM yyyy")}`) });
     expect(boundaryBtn).not.toBeDisabled();
     await user.click(boundaryBtn);
     expect(onChange).toHaveBeenCalledTimes(1);
